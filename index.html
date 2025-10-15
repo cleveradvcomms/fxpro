@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Análise de FTDs - FX Pro</title>
+    <title>Análise de Performance - FX Pro</title>
     
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -193,7 +193,7 @@
         <h1>Análise de Performance <span class="highlight">FX Pro FTDs</span></h1>
         
         <div class="card">
-            <p>Esta página apresenta uma análise detalhada do desempenho da marca FX Pro, focando no funil de conversão desde os Registos até aos First Time Deposits (FTDs). A análise divide-se em duas perspetivas principais: a evolução temporal e a análise geográfica.</p>
+            <p>Esta página apresenta uma análise detalhada do desempenho da marca FX Pro, focando no funil de conversão desde os Registos até aos First Time Deposits (FTDs). A análise divide-se em três perspetivas: a evolução temporal, a análise geográfica e o desempenho por equipa.</p>
         </div>
 
         <h2>Análise Temporal (Desde 2023)</h2>
@@ -231,6 +231,31 @@
             </div>
         </div>
         
+        <h2>Análise por Equipa</h2>
+        <div class="kpi-grid">
+             <div class="card kpi-card">
+                <h3>Equipa com Mais Registos</h3>
+                <div class="value">863</div>
+                <div class="context">CA</div>
+            </div>
+            <div class="card kpi-card">
+                <h3>Equipa com Mais FTDs</h3>
+                <div class="value">186</div>
+                <div class="context">CA</div>
+            </div>
+             <div class="card kpi-card">
+                <h3>Equipa com Maior Lucro</h3>
+                <div class="value">€162,935</div>
+                <div class="context">ADDAPP</div>
+            </div>
+        </div>
+        <div class="card">
+            <h3>Análise por Equipa: Lucro, Registos e FTDs</h3>
+            <div class="chart-container">
+                <canvas id="teamChart"></canvas>
+            </div>
+        </div>
+
         <div class="card">
             <h2>CPP Máximo por GEO (Ordem Decrescente)</h2>
             <table>
@@ -255,6 +280,23 @@
                     <tr><td>🇵🇭 Philippines</td><td>80,00 €</td></tr>
                 </tbody>
             </table>
+        </div>
+        
+        <h2>Análise Cruzada e Conclusões</h2>
+        <div class="card">
+            <h3>Principais Conclusões</h3>
+            <ul>
+                <li><strong>Geração de Volume vs. Lucratividade:</strong> Existe uma clara desconexão entre as equipas/geografias que geram mais volume (Registos e FTDs) e as que geram lucro. A equipa <strong>CA</strong> e a <strong>África do Sul</strong> são líderes em volume de conversões, mas operam com prejuízo. Em contraste, a equipa <strong>ADDAPP</strong>, com um volume modesto de conversões, gera a quase totalidade do lucro, concentrando-se na <strong>Indonésia</strong>.</li>
+                <li><strong>Pico de Performance e Investimento:</strong> A atividade de registos e FTDs começou a ganhar tração no final de 2024. No entanto, o pico de lucratividade ocorre na segunda metade de 2025 (Agosto e Setembro), coincidindo com uma drástica redução dos custos. Isto sugere que o investimento inicial está a maturar ou que as campanhas mais recentes são significativamente mais eficientes.</li>
+                <li><strong>Eficiência de Custo:</strong> A equipa <strong>ADDAPP</strong> destaca-se pela sua incrível eficiência. Com apenas €2.037 de custo, gerou €162.935 de lucro, mostrando um ROI excecional. No outro extremo, equipas como <strong>JLS</strong> e <strong>YES</strong> têm os custos mais elevados e geram os maiores prejuízos, indicando uma necessidade urgente de otimização das suas campanhas.</li>
+                <li><strong>Oportunidades Geográficas:</strong> A <strong>Indonésia</strong> é, de longe, o mercado mais lucrativo. O <strong>Vietname</strong> e os <strong>Emirados Árabes Unidos</strong> também mostram um bom potencial de lucro. Mercados como a <strong>África do Sul</strong>, apesar do alto volume de conversão, representam um desafio financeiro significativo, com um prejuízo de mais de €40.000.</li>
+            </ul>
+            <h3>Recomendações Estratégicas</h3>
+            <ol>
+                <li><strong>Replicar o Sucesso:</strong> Analisar a fundo as estratégias da equipa <strong>ADDAPP</strong> na <strong>Indonésia</strong> para replicar o seu sucesso noutras geografias e com outras equipas.</li>
+                <li><strong>Otimização Urgente:</strong> Rever as campanhas das equipas <strong>JLS</strong>, <strong>YES</strong> e <strong>SPN</strong>, que são responsáveis pela maior parte do prejuízo. O mesmo se aplica à estratégia para a <strong>África do Sul</strong>, que, apesar de converter bem, tem um custo de aquisição insustentável.</li>
+                <li><strong>Foco no Lucro:</strong> A estratégia geral deve ser reorientada de volume para lucratividade, priorizando os canais, equipas e geografias que demonstram um retorno financeiro positivo.</li>
+            </ol>
         </div>
 
     </main>
@@ -281,68 +323,28 @@
                 profit: [-17949.81, -16540.28, -10669.66, -12124.19, -6787.82, -12090.12, -15931.78, 2888.29, 6852.9, 13933.92, 17217.07, 13479.72, 67550.28, 72129.04]
             };
             
-            // Gráfico de Análise Temporal
             const ctxTemporal = document.getElementById('temporalChart').getContext('2d');
             new Chart(ctxTemporal, {
                 type: 'bar',
                 data: {
                     labels: temporalData.labels,
                     datasets: [
-                        {
-                            label: 'Custo (€)',
-                            data: temporalData.costs,
-                            backgroundColor: brandColors.primaryTransparent,
-                            yAxisID: 'yEuro'
-                        },
-                        {
-                            label: 'Lucro (€)',
-                            data: temporalData.profit,
-                            backgroundColor: brandColors.accentTransparent,
-                            yAxisID: 'yEuro'
-                        },
-                        {
-                            label: 'Registos',
-                            data: temporalData.regs,
-                            borderColor: brandColors.highlight,
-                            backgroundColor: brandColors.highlight,
-                            type: 'line',
-                            yAxisID: 'yCount',
-                            tension: 0.3
-                        },
-                         {
-                            label: 'FTDs',
-                            data: temporalData.ftds,
-                            borderColor: brandColors.secondary,
-                            backgroundColor: brandColors.secondary,
-                            type: 'line',
-                            yAxisID: 'yCount',
-                            tension: 0.3
-                        }
+                        { label: 'Custo (€)', data: temporalData.costs, backgroundColor: brandColors.primaryTransparent, yAxisID: 'yEuro' },
+                        { label: 'Lucro (€)', data: temporalData.profit, backgroundColor: brandColors.accentTransparent, yAxisID: 'yEuro' },
+                        { label: 'Registos', data: temporalData.regs, borderColor: brandColors.highlight, backgroundColor: brandColors.highlight, type: 'line', yAxisID: 'yCount', tension: 0.3 },
+                        { label: 'FTDs', data: temporalData.ftds, borderColor: brandColors.secondary, backgroundColor: brandColors.secondary, type: 'line', yAxisID: 'yCount', tension: 0.3 }
                     ]
                 },
                 options: {
-                    responsive: true,
-                    plugins: { legend: { position: 'top' } },
+                    responsive: true, plugins: { legend: { position: 'top' } },
                     scales: {
-                        yEuro: {
-                            type: 'linear',
-                            display: true,
-                            position: 'left',
-                            title: { display: true, text: 'Valor (€)'}
-                        },
-                        yCount: {
-                             type: 'logarithmic',
-                            display: true,
-                            position: 'right',
-                            title: { display: true, text: 'Nº de Eventos (Escala Log)'},
-                            grid: { drawOnChartArea: false },
-                            min: 1
-                        }
+                        yEuro: { type: 'linear', display: true, position: 'left', title: { display: true, text: 'Valor (€)'} },
+                        yCount: { type: 'logarithmic', display: true, position: 'right', title: { display: true, text: 'Nº de Eventos (Escala Log)'}, grid: { drawOnChartArea: false }, min: 1 }
                     }
                 }
             });
 
-            // --- Dados Corretos para Análise Geográfica (Apenas com atividade) ---
+            // --- Dados Corretos para Análise Geográfica ---
             const geoData = {
                 labels: ['South Africa', 'Indonesia', 'UAE', 'Malaysia', 'Egypt', 'Saudi Arabia', 'Philippines', 'Viet Nam', 'Thailand', 'Oman', 'Qatar', 'Kuwait'],
                 regs: [1407, 92, 110, 149, 88, 27, 26, 22, 17, 8, 8, 5],
@@ -350,63 +352,54 @@
                 profit: [-40710.51, 151110.8, 15570.02, -4658.72, -4004.36, -8264.75, -12083.21, 16034.51, -9378.76, -873.02, -1701.66, -1873.62]
             };
             
-            // Gráfico Combinado de Análise Geográfica
             const ctxGeo = document.getElementById('geoChart').getContext('2d');
             new Chart(ctxGeo, {
                 type: 'bar',
                 data: {
                     labels: geoData.labels,
                     datasets: [
-                        {
-                            label: 'Lucro (€)',
-                            data: geoData.profit,
-                            backgroundColor: (context) => context.raw >= 0 ? brandColors.primaryTransparent : brandColors.accentTransparent,
-                            borderColor: (context) => context.raw >= 0 ? brandColors.primary : brandColors.accent,
-                            borderWidth: 1,
-                            yAxisID: 'yEuro',
-                            order: 2
-                        },
-                        {
-                            label: 'Registos',
-                            data: geoData.regs,
-                            borderColor: brandColors.highlight,
-                            backgroundColor: brandColors.highlight,
-                            type: 'line',
-                            yAxisID: 'yCount',
-                            order: 1,
-                        },
-                        {
-                            label: 'FTDs',
-                            data: geoData.ftds,
-                            borderColor: brandColors.secondary,
-                            backgroundColor: brandColors.secondary,
-                            type: 'line',
-                            yAxisID: 'yCount',
-                            order: 1
-                        }
+                        { label: 'Lucro (€)', data: geoData.profit, backgroundColor: (context) => context.raw >= 0 ? brandColors.primaryTransparent : brandColors.accentTransparent, borderColor: (context) => context.raw >= 0 ? brandColors.primary : brandColors.accent, borderWidth: 1, yAxisID: 'yEuro', order: 2 },
+                        { label: 'Registos', data: geoData.regs, borderColor: brandColors.highlight, backgroundColor: brandColors.highlight, type: 'line', yAxisID: 'yCount', order: 1 },
+                        { label: 'FTDs', data: geoData.ftds, borderColor: brandColors.secondary, backgroundColor: brandColors.secondary, type: 'line', yAxisID: 'yCount', order: 1 }
                     ]
                 },
                 options: {
-                    responsive: true,
-                    plugins: { legend: { position: 'top' } },
+                    responsive: true, plugins: { legend: { position: 'top' } },
                     scales: {
-                         yEuro: {
-                            type: 'linear',
-                            display: true,
-                            position: 'left',
-                            title: { display: true, text: 'Lucro (€)'}
-                        },
-                        yCount: {
-                             type: 'logarithmic',
-                            display: true,
-                            position: 'right',
-                            title: { display: true, text: 'Nº de Eventos (Escala Log)'},
-                            grid: { drawOnChartArea: false },
-                            min: 1
-                        }
+                        yEuro: { type: 'linear', display: true, position: 'left', title: { display: true, text: 'Lucro (€)'} },
+                        yCount: { type: 'logarithmic', display: true, position: 'right', title: { display: true, text: 'Nº de Eventos (Escala Log)'}, grid: { drawOnChartArea: false }, min: 1 }
                     }
                 }
             });
+
+            // --- Dados Corretos para Análise por Equipa ---
+            const teamData = {
+                labels: ['ADDAPP', 'CA', 'YES', 'JLS', 'AV', 'HSTP', 'SPN', 'G13', 'MAO'],
+                regs: [66, 863, 484, 317, 79, 78, 51, 19, 2],
+                ftds: [16, 186, 47, 28, 1, 15, 8, 1, 0],
+                profit: [162935.05, 18864.25, -34954.83, -48158.8, -4682.8, -5924.62, -13966.77, -2990.13, -251.41]
+            };
+
+            const ctxTeam = document.getElementById('teamChart').getContext('2d');
+            new Chart(ctxTeam, {
+                 type: 'bar',
+                data: {
+                    labels: teamData.labels,
+                    datasets: [
+                        { label: 'Lucro (€)', data: teamData.profit, backgroundColor: (context) => context.raw >= 0 ? brandColors.primaryTransparent : brandColors.accentTransparent, borderColor: (context) => context.raw >= 0 ? brandColors.primary : brandColors.accent, borderWidth: 1, yAxisID: 'yEuro', order: 2 },
+                        { label: 'Registos', data: teamData.regs, borderColor: brandColors.highlight, backgroundColor: brandColors.highlight, type: 'line', yAxisID: 'yCount', order: 1 },
+                        { label: 'FTDs', data: teamData.ftds, borderColor: brandColors.secondary, backgroundColor: brandColors.secondary, type: 'line', yAxisID: 'yCount', order: 1 }
+                    ]
+                },
+                options: {
+                    responsive: true, plugins: { legend: { position: 'top' } },
+                    scales: {
+                        yEuro: { type: 'linear', display: true, position: 'left', title: { display: true, text: 'Lucro (€)'} },
+                        yCount: { type: 'logarithmic', display: true, position: 'right', title: { display: true, text: 'Nº de Eventos (Escala Log)'}, grid: { drawOnChartArea: false }, min: 1 }
+                    }
+                }
+            });
+
         });
     </script>
 
